@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { env } from "./env";
 import { addDaily, cleanSource, dayKey, deviceClass, track } from "./funnel";
-import { kvGet, kvIncr, kvSet, kvSetNx } from "./kv";
+import { kvGet, kvIncr, kvIsDurable, kvSet, kvSetNx } from "./kv";
 import { getBalanceUsd } from "./speko";
 import type { RunRecord } from "./types";
 
@@ -41,6 +41,8 @@ export async function getStatus(): Promise<Status> {
   const base = { runsToday: Number(runsToday), maxRunsPerDay: env.maxRunsPerDay };
   if (env.demoMode === "replay") return { ...base, mode: "replay", banner: "cooling", reason: "kill_switch" };
   if (!env.spekoKey) return { ...base, mode: "replay", banner: "cooling", reason: "no_key" };
+  // In production, caps need a shared store; per-instance memory can't enforce them.
+  if (process.env.NODE_ENV === "production" && !kvIsDurable()) return { ...base, mode: "replay", banner: "cooling", reason: "no_store" };
   if (base.runsToday >= env.maxRunsPerDay) return { ...base, mode: "replay", banner: "cooling", reason: "daily_cap" };
   const bal = await cachedBalance();
   if (bal != null && bal < env.lowCreditUsd) return { ...base, mode: "replay", banner: "cooling", reason: "low_credit" };

@@ -1,7 +1,6 @@
 // Preset clips: cached real runs replayed at zero credit cost.
-// Sources: admin-saved presets in KV (with the admin's own audio) + bundled JSON in public/presets.
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
+// Sources: admin-saved presets in KV (with the admin's own audio) + bundled JSON (lib/bundled-presets.ts).
+import { BUNDLED_PRESETS } from "./bundled-presets";
 import { kvGet, kvSet } from "./kv";
 import type { RunRecord } from "./types";
 
@@ -13,20 +12,9 @@ export const PRESET_SLOTS = [
   { slot: "mumbai-fast", label: "Mumbai fast English" },
 ] as const;
 
-async function bundled(): Promise<Preset[]> {
-  try {
-    const dir = path.join(process.cwd(), "public", "presets");
-    const files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
-    const out: Preset[] = [];
-    for (const f of files) {
-      const j = JSON.parse(await readFile(path.join(dir, f), "utf8")) as { slot: string; label: string; record: RunRecord };
-      const hasAudio = await readFile(path.join(dir, `${j.slot}.wav`)).then(() => true, () => false);
-      out.push({ slot: j.slot, label: j.label, record: { ...j.record, preset: j.slot }, hasAudio });
-    }
-    return out;
-  } catch {
-    return [];
-  }
+function bundled(): Preset[] {
+  // Bundled presets carry no audio (we don't ship anyone's voice in the repo).
+  return BUNDLED_PRESETS.map((j) => ({ slot: j.slot, label: j.label, record: { ...j.record, preset: j.slot }, hasAudio: false }));
 }
 
 export async function listPresets(): Promise<Preset[]> {
@@ -37,7 +25,7 @@ export async function listPresets(): Promise<Preset[]> {
     }),
   );
   const kv = stored.filter((x): x is Preset => !!x);
-  const files = (await bundled()).filter((b) => !kv.some((k) => k.slot === b.slot));
+  const files = bundled().filter((b) => !kv.some((k) => k.slot === b.slot));
   // Admin-recorded slots first (in slot order), then bundled ones.
   return [...kv, ...files];
 }
@@ -50,10 +38,5 @@ export async function savePreset(slot: string, label: string, record: RunRecord,
 
 export async function presetAudio(slot: string): Promise<Uint8Array | null> {
   const b64 = await kvGet<string>(`preset_audio:${slot}`).catch(() => null);
-  if (b64) return new Uint8Array(Buffer.from(b64, "base64"));
-  try {
-    return new Uint8Array(await readFile(path.join(process.cwd(), "public", "presets", `${slot.replace(/[^a-z0-9-]/g, "")}.wav`)));
-  } catch {
-    return null;
-  }
+  return b64 ? new Uint8Array(Buffer.from(b64, "base64")) : null;
 }

@@ -221,7 +221,11 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
               in-app browsers often block the mic. tap <b>⋯ → open in browser</b> to play live — or watch a saved run 👇
             </div>
           )}
-          {props.inApp && <div id="presets"><PresetClips presets={presets} onPlay={playPreset} highlight={highlightPresets} /></div>}
+          {props.inApp && (
+            <div id="presets">
+              <PresetClips presets={presets} onPlay={playPreset} highlight={highlightPresets} lead />
+            </div>
+          )}
 
           <AnimatePresence mode="wait">
             {recording || phase === "processing" ? (

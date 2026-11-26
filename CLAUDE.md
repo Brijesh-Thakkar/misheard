@@ -62,7 +62,9 @@ MAX_RUNS_PER_DAY=400
 RUNS_PER_IP_PER_DAY=4
 DEMO_MODE=live          # live | replay (kill switch)
 ADMIN_TOKEN=
+LOW_CREDIT_USD=2        # flip to replay when Speko balanceUsd (GET api.speko.dev/v1/usage) drops below this
 ```
+In production the app stays in replay mode until Upstash Redis is configured, because the caps need a shared store.
 
 ## Folder structure
 ```
