@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-11-26T09:53:35.000Z",
+  "sampleRateHz": 24000,
+  "tags": {
+    "en-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "wer",
+        "carriedFrom": "en",
+        "size": 25
+      },
+      "lanes": [
+        {
+          "provider": "assemblyai",
+          "model": "universal-3-5-pro",
+          "benchRank": 1,
+          "benchMetric": 2,
+          "benchAxis": "wer",
+          "measured": "2026-07-24"
+        },
+        {
+          "provider": "azure",
+          "model": "MAI-Transcribe-2",
+          "benchRank": 3,
+          "benchMetric": 2.3,
+          "benchAxis": "wer",
+          "measured": "2026-09-03"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-transcribe",
+          "benchRank": 5,
+          "benchMetric": 2.5,
+          "benchAxis": "wer",
+          "measured": "2026-07-03"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 23,
+          "benchMetric": 11.96,
+          "benchAxis": "wer",
+          "measured": "2026-08-08"
+        }
+      ]
+    },
+    "hi-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "wer",
+        "carriedFrom": "hi",
+        "size": 10
+      },
+      "lanes": [
+        {
+          "provider": "fonada",
+          "model": "kapture-v3",
+          "benchRank": 1,
+          "benchMetric": 7.7,
+          "benchAxis": "wer",
+          "measured": "2026-11-11"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-4o-mini-transcribe",
+          "benchRank": 3,
+          "benchMetric": 11.7,
+          "benchAxis": "wer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "soniox",
+          "model": "stt-rt-v5",
+          "benchRank": 4,
+          "benchMetric": 12.1,
+          "benchAxis": "wer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 7,
+          "benchMetric": 19.2,
+          "benchAxis": "wer",
+          "measured": "2026-08-04"
+        }
+      ]
+    },
+    "ta-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "cer",
+        "carriedFrom": "ta",
+        "size": 7
+      },
+      "lanes": [
+        {
+          "provider": "fonada",
+          "model": "kapture-v3",
+          "benchRank": 1,
+          "benchMetric": 6.7,
+          "benchAxis": "cer",
+          "measured": "2026-11-11"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-4o-mini-transcribe",
+          "benchRank": 4,
+          "benchMetric": 11.6,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 5,
+          "benchMetric": 13.3,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "soniox",
+          "model": "stt-rt-v5",
+          "benchRank": 6,
+          "benchMetric": 14.3,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        }
+      ]
+    },
+    "te-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "cer",
+        "carriedFrom": "te",
+        "size": 6
+      },
+      "lanes": [
+        {
+          "provider": "fonada",
+          "model": "kapture-v3",
+          "benchRank": 1,
+          "benchMetric": 4,
+          "benchAxis": "cer",
+          "measured": "2026-11-11"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-4o-mini-transcribe",
+          "benchRank": 4,
+          "benchMetric": 7,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "soniox",
+          "model": "stt-rt-v5",
+          "benchRank": 5,
+          "benchMetric": 9.3,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 6,
+          "benchMetric": 10.4,
+          "benchAxis": "cer",
+          "measured": "2026-08-04"
+        }
+      ]
+    },
+    "mr-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "cer_stream",
+        "carriedFrom": "mr",
+        "size": 10
+      },
+      "lanes": [
+        {
+          "provider": "azure",
+          "model": "MAI-Transcribe-2-Streaming",
+          "benchRank": 1,
+          "benchMetric": 2.6,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "elevenlabs",
+          "model": "scribe_v3_live",
+          "benchRank": 2,
+          "benchMetric": 3.1,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "soniox",
+          "model": "stt-rt-v5",
+          "benchRank": 3,
+          "benchMetric": 3.6,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 7,
+          "benchMetric": 7,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        }
+      ]
+    },
+    "kn-IN": {
+      "board": {
+        "path": "batch",
+        "rankedBy": "cer_stream",
+        "carriedFrom": "kn",
+        "size": 9
+      },
+      "lanes": [
+        {
+          "provider": "azure",
+          "model": "MAI-Transcribe-2-Streaming",
+          "benchRank": 1,
+          "benchMetric": 2.3,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "soniox",
+          "model": "stt-rt-v5",
+          "benchRank": 2,
+          "benchMetric": 3.1,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "benchRank": 4,
+          "benchMetric": 5.4,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        },
+        {
+          "provider": "openai",
+          "model": "gpt-live-transcribe",
+          "benchRank": 5,
+          "benchMetric": 6.3,
+          "benchAxis": "cer_stream",
+          "measured": "2026-11-18"
+        }
+      ]
+    }
+  }
+}
