@@ -7,3 +7,4 @@ node_modules/
 !public/presets/*.wav
 *.pcm
 .DS_Store
+*.tsbuildinfo
