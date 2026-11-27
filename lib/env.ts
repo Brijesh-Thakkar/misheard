@@ -30,7 +30,7 @@ export const env = {
     return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
   },
   get lowCreditUsd() {
-    return num(process.env.LOW_CREDIT_USD, 2);
+    return num(process.env.LOW_CREDIT_USD, 10);
   },
 };
 
