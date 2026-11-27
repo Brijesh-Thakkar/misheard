@@ -7,7 +7,7 @@ export const TONGUE_TWISTERS = [
   "Vishakhapatnam vada pav at Vile Parle",
 ];
 
-export function PhraseInput(props: { value: string; onChange: (v: string) => void; disabled?: boolean; shake?: boolean; max: number }) {
+export function PhraseInput(props: { value: string; onChange: (v: string) => void; disabled?: boolean; shake?: boolean; max: number; compact?: boolean }) {
   return (
     <div className="w-full">
       <div className={`relative ${props.shake ? "shake" : ""}`}>
@@ -25,7 +25,7 @@ export function PhraseInput(props: { value: string; onChange: (v: string) => voi
           {props.value.length}/{props.max}
         </span>
       </div>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className={`mt-2 flex-wrap gap-2 ${props.compact ? "hidden" : "flex"}`}>
         {TONGUE_TWISTERS.map((t) => (
           <button
             key={t}

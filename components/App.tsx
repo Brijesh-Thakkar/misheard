@@ -22,7 +22,7 @@ const MAX_REF = 60;
 type Phase = "home" | "arming" | "speaking" | "processing" | "racing" | "done";
 type Status = { mode: "live" | "replay"; banner: "cooling" | "busy" | null };
 
-export function App(props: { initialStatus: Status; inApp: boolean; record: boolean; admin: string | null }) {
+export function App(props: { initialStatus: Status; inApp: boolean; record: boolean; admin: string | null; autoPreset: string | null }) {
   const [phrase, setPhrase] = useState("");
   const [accent, setAccent] = useState(ACCENTS[0].id);
   const [state, setState] = useState("");
@@ -44,6 +44,24 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
   const raceTop = useRef<HTMLDivElement>(null);
 
   const live = status.mode === "live" && micOk !== false;
+  const [frame, setFrame] = useState<{ w: number; h: number } | null>(null);
+  const autoPlayed = useRef(false);
+
+  // ?record=1 → a fixed 4:5 frame sized to the screen; type scales with the frame.
+  useEffect(() => {
+    if (!props.record) return;
+    const fit = () => {
+      const w = Math.floor(Math.min(window.innerWidth, window.innerHeight * 0.8));
+      setFrame({ w, h: Math.floor(w * 1.25) });
+      document.documentElement.style.fontSize = `${Math.round(Math.min(22, Math.max(16, w / 22)))}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      document.documentElement.style.fontSize = "";
+    };
+  }, [props.record]);
 
   useEffect(() => {
     initSource();
@@ -191,6 +209,16 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
     setTimeout(() => raceTop.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
 
+  useEffect(() => {
+    if (!props.autoPreset || autoPlayed.current || !presets.length) return;
+    const p = presets.find((x) => x.slot === props.autoPreset);
+    if (!p) return;
+    autoPlayed.current = true;
+    const t = setTimeout(() => playPreset(p), 1200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presets, props.autoPreset]);
+
   const recording = phase === "speaking";
   const busy = phase === "processing" || phase === "racing";
   const showRace = phase === "racing" || phase === "done";
@@ -199,8 +227,12 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
   const board = race.board;
   const boardLang = board ? board.carriedFrom ?? board.tag : null;
 
-  return (
-    <main className={`mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-8 ${props.record ? "aspect-[4/5] max-h-dvh overflow-hidden pt-4" : ""}`}>
+  const rec4x5 = props.record;
+  const main = (
+    <main
+      className={rec4x5 ? "relative flex flex-col justify-center gap-4 overflow-hidden px-4 py-4" : "mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-8"}
+      style={rec4x5 && frame ? { width: frame.w, height: frame.h } : undefined}
+    >
       {!props.record && status.banner && (
         <div className={`rounded-xl px-4 py-2 text-center text-sm ${status.banner === "cooling" ? "bg-auto/15 text-auto" : "bg-white/5 text-dim"}`}>
           {status.banner === "cooling" ? "the live arena is cooling down — preset runs are still on 🔥" : "it's busy in here today — live runs may pause soon"}
@@ -216,12 +248,12 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
             {!props.record && <p className="mt-3 text-sm text-dim">5 speech-to-text AIs race to hear you. one is picked by Speko&apos;s router.</p>}
           </header>
 
-          {props.inApp && (
+          {props.inApp && !rec4x5 && (
             <div className="rounded-xl border border-auto/40 bg-auto/10 px-4 py-3 text-sm text-auto">
               in-app browsers often block the mic. tap <b>⋯ → open in browser</b> to play live — or watch a saved run 👇
             </div>
           )}
-          {props.inApp && (
+          {props.inApp && !rec4x5 && (
             <div id="presets">
               <PresetClips presets={presets} onPlay={playPreset} highlight={highlightPresets} lead />
             </div>
@@ -236,8 +268,8 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
               </motion.div>
             ) : (
               <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-4">
-                <PhraseInput value={phrase} onChange={setPhrase} max={MAX_REF} shake={shake} disabled={busy} />
-                <AccentPicker accent={accent} onAccent={setAccent} state={state} onState={setState} disabled={busy} />
+                <PhraseInput value={phrase} onChange={setPhrase} max={MAX_REF} shake={shake} disabled={busy} compact={rec4x5} />
+                <AccentPicker accent={accent} onAccent={setAccent} state={state} onState={setState} disabled={busy} hideState={rec4x5} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -255,7 +287,7 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
             {!props.record && <p className="text-center text-xs text-dim">audio isn&apos;t stored. your text is only visible if you share it.</p>}
           </div>
 
-          {!props.inApp && (
+          {!props.inApp && !rec4x5 && (
             <div id="presets">
               <PresetClips presets={presets} onPlay={playPreset} highlight={highlightPresets} disabled={busy} />
             </div>
@@ -272,16 +304,18 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
         <section ref={raceTop} className="flex flex-col gap-3">
           <div className="text-center">
             <div className="text-xs uppercase tracking-[0.2em] text-dim">
-              {replayOf ? `replay of a saved run · ${replayOf.label}` : `${accentById(accent)?.label ?? ""} · ${board?.tag ?? ""}`}
+              {replayOf && !rec4x5 ? `replay of a saved run · ${replayOf.label}` : `${accentById(replayOf?.record.accent ?? accent)?.label ?? ""} · ${board?.tag ?? ""}`}
             </div>
-            <div className="mt-2 break-words text-[clamp(1.5rem,6vw,2.5rem)] font-bold leading-tight">&ldquo;{replayOf ? replayOf.record.reference : phrase}&rdquo;</div>
+            <div className={`break-words font-bold leading-tight ${rec4x5 ? "mt-1 text-[1.35rem]" : "mt-2 text-[clamp(1.5rem,6vw,2.5rem)]"}`}>&ldquo;{replayOf ? replayOf.record.reference : phrase}&rdquo;</div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            {race.lanes.map((l, i) => (
-              <Lane key={l.id} lane={l} idx={i} pick={race.spekoPick} best={phase === "done" && l.id === bestId} worst={phase === "done" && l.id === worstId} boardLang={boardLang} />
-            ))}
-          </div>
+          {!(rec4x5 && phase === "done") && (
+            <div className="flex flex-col gap-2">
+              {race.lanes.map((l, i) => (
+                <Lane key={l.id} lane={l} idx={i} pick={race.spekoPick} best={phase === "done" && l.id === bestId} worst={phase === "done" && l.id === worstId} boardLang={boardLang} compact={rec4x5} />
+              ))}
+            </div>
+          )}
           {phase === "racing" && <p className="text-center text-xs text-dim">{race.lanes.every((l) => l.status !== "running") ? "judging…" : "racing…"}</p>}
           {board && !props.record && (
             <p className="text-center text-[10px] text-dim">
@@ -292,20 +326,25 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
 
           {phase === "done" && race.record && (
             <>
-              <Verdict record={race.record} />
-              {race.record.verdict === "failed" && <PresetClips presets={presets} onPlay={playPreset} />}
-              {!props.record && (
+              <Verdict record={race.record} compact={rec4x5} />
+              {race.record.verdict === "failed" && !rec4x5 && <PresetClips presets={presets} onPlay={playPreset} />}
+              {!rec4x5 && (
                 <ShareCard record={race.record} id={race.savedId ?? race.record.id ?? null} isReplay={!!replayOf} admin={props.admin} lastWav={replayOf ? null : lastWav} />
               )}
-              <div className="flex justify-center">
-                <button type="button" onClick={reset} className="rounded-full bg-white px-6 py-3 font-bold text-ink">
-                  try another
-                </button>
-              </div>
+              {!rec4x5 && (
+                <div className="flex justify-center">
+                  <button type="button" onClick={reset} className="rounded-full bg-white px-6 py-3 font-bold text-ink">
+                    try another
+                  </button>
+                </div>
+              )}
             </>
           )}
         </section>
       )}
     </main>
   );
+
+  if (!rec4x5) return main;
+  return <div className="grid min-h-dvh place-items-center overflow-hidden bg-ink">{frame ? main : null}</div>;
 }

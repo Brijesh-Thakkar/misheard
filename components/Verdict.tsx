@@ -6,7 +6,7 @@ import type { RunRecord } from "@/lib/types";
 type L = RunRecord["lanes"][number];
 const nm = (l: L | undefined) => (l ? `${l.provider ?? "speko auto"} ${l.model ?? ""}`.trim() : "—");
 
-export function Verdict({ record }: { record: RunRecord }) {
+export function Verdict({ record, compact = false }: { record: RunRecord; compact?: boolean }) {
   const lane = (id: string | null) => record.lanes.find((l) => l.id === id);
   const best = lane(record.bestId);
   const worst = lane(record.worstId);
@@ -42,7 +42,7 @@ export function Verdict({ record }: { record: RunRecord }) {
 
   return (
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3">
-      <div className="rounded-3xl border border-line bg-panel px-4 py-6 text-center">
+      <div className={`rounded-3xl border border-line bg-panel px-4 text-center ${compact ? "py-4" : "py-6"}`}>
         {f ? (
           <>
             <div className="text-xs uppercase tracking-[0.2em] text-dim">funniest mishearing · {nm(lane(f.id))}</div>
@@ -58,7 +58,7 @@ export function Verdict({ record }: { record: RunRecord }) {
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <div className={`grid gap-2 ${compact ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-3"}`}>
         <Stat label={tied ? "👑 best (all tied)" : "👑 best"} name={nm(best)} value={best?.accuracy} ms={best?.ms} color={best ? laneColor(best.id) : undefined} />
         <Stat label={tied ? "💀 slowest" : "💀 worst"} name={worst ? nm(worst) : "—"} value={worst?.accuracy} ms={worst?.ms} color={worst ? laneColor(worst.id) : undefined} />
         <Stat
@@ -74,7 +74,7 @@ export function Verdict({ record }: { record: RunRecord }) {
   );
 }
 
-function Stat(props: { label: string; name: string; value?: number | null; ms?: number | null; color?: string }) {
+function Stat(props: { label: string; name: string; value?: number | null; ms?: number | null; color?: string; compact?: boolean }) {
   return (
     <div className="rounded-2xl border border-line bg-panel p-3">
       <div className="text-xs text-dim">{props.label}</div>

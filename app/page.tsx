@@ -17,6 +17,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       inApp={inApp}
       record={sp.record === "1"}
       admin={admin}
+      autoPreset={typeof sp.preset === "string" ? sp.preset.slice(0, 40) : null}
     />
   );
 }

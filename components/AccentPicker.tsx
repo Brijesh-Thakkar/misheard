@@ -7,6 +7,7 @@ export function AccentPicker(props: {
   state: string;
   onState: (s: string) => void;
   disabled?: boolean;
+  hideState?: boolean;
 }) {
   return (
     <div className="w-full">
@@ -31,7 +32,7 @@ export function AccentPicker(props: {
           );
         })}
       </div>
-      <label className="mt-3 flex items-center gap-2 text-xs text-dim">
+      <label className={`mt-3 items-center gap-2 text-xs text-dim ${props.hideState ? "hidden" : "flex"}`}>
         <span className="whitespace-nowrap">your state <span className="text-dim/60">(optional)</span></span>
         <select
           value={props.state}

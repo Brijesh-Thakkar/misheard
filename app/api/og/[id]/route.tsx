@@ -9,19 +9,21 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const r = await getRun(id);
   const f = r?.funniest;
-  const said = f?.said ?? "your name";
-  const heard = f?.heard ?? (r ? "heard right 🫡" : "how badly does AI mishear you?");
-  const size = Math.max(44, Math.min(96, Math.floor(1500 / Math.max(said.length + heard.length, 12))));
+  // Honest headline: the funniest mishearing, or (if nothing was misheard) the phrase itself.
+  const said = f?.said ?? r?.reference ?? "your name";
+  const heard = f?.heard ?? null;
+  const tagline = f ? "ai heard" : r ? "every AI heard it right 🫡" : "misheard";
+  const size = Math.max(44, Math.min(96, Math.floor(1500 / Math.max(said.length + (heard?.length ?? 0), 12))));
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0A0A0B", color: "#fff", padding: 56, fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", fontSize: 26, color: "#8a8a96", letterSpacing: 4, textTransform: "uppercase" }}>
-          {f ? "ai heard" : "misheard"}
+          {tagline}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", fontSize: size, fontWeight: 800, lineHeight: 1.1, marginTop: 18, flex: 1 }}>
           <span style={{ color: "#00F5A0" }}>&ldquo;{said}&rdquo;</span>
-          <span style={{ color: "#8a8a96", margin: "0 24px" }}>→</span>
-          <span style={{ color: "#FF3B5C" }}>&ldquo;{heard}&rdquo;</span>
+          {heard != null && <span style={{ color: "#8a8a96", margin: "0 24px" }}>→</span>}
+          {heard != null && <span style={{ color: "#FF3B5C" }}>&ldquo;{heard}&rdquo;</span>}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {(r?.lanes ?? []).map((l) => (
