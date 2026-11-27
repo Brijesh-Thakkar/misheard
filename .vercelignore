@@ -1,0 +1,10 @@
+# Never upload secrets or local audio
+.env*
+!.env.example
+*.wav
+*.pcm
+sample.*
+.vercel
+node_modules
+.next
+*.tsbuildinfo
