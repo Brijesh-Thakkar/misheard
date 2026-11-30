@@ -3,7 +3,7 @@
 ## What we're building
 **"How badly does AI mishear you?"** is a one-page voice web app built on Speko, a voice-AI router that benchmarks speech-to-text (STT), LLM and text-to-speech (TTS) providers per language and routes each call to the best one.
 
-1. The user **types** a short phrase: their name, college or hometown, and one local word. Example: "Brijesh from IIT Jodhpur, chai near Sardarpura". Or they tap a preset tongue-twister. Max 60 chars.
+1. The user **types** a short phrase: their name, college or hometown, and one local word. Example: "Brijesh from IIT Jodhpur, chai near Sardarpura". Or they tap a preset tongue-twister. Max 70 chars.
 2. They pick an accent chip: english (my accent) → en-IN, hinglish → hi-IN, hindi → hi-IN, tamil → ta-IN, telugu → te-IN, marathi → mr-IN, kannada → kn-IN. There's also an optional "your state" dropdown, which only groups the leaderboard's state strip and never changes the tag.
 3. They hold the mic and say it once (≤ 6 s).
 4. The same clip goes **in parallel** to 4 pinned models from 4 different vendors (picked by `scripts/sync-lanes.ts` from Speko's own benchmark board for the tag, always including deepgram nova-3), plus **one Speko auto-routed call**. Each lane shows its Speko benchmark rank badge.
@@ -96,7 +96,7 @@ scripts/run-cli.ts         # full run on a local audio file + reference text
 
 ## Pipeline (`/api/run`)
 1. Run guards. If blocked, return `{mode:"replay"}`.
-2. Accept multipart: audio (≤ 6 s, ≤ 500 KB), `reference` (≤ 60 chars, trimmed), `accent`.
+2. Accept multipart: audio (≤ 6 s, ≤ 500 KB), `reference` (≤ 70 chars, trimmed), `accent`.
 3. Moderate the reference text with a small blocklist (slurs/sexual). If it matches, reject with a friendly message.
 4. Fire STT calls in parallel: up to 4 pinned providers plus 1 auto-routed call. Put a 10 s timeout on each.
 5. Stream an SSE event as each lane finishes: `{provider, model, ms, transcript, rawAccuracy, alignment, failover?}`. For the auto call, send `{type:"speko_pick", provider, model, ms}`.

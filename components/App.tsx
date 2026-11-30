@@ -17,7 +17,7 @@ import { ShareCard } from "./ShareCard";
 import { Verdict } from "./Verdict";
 import { Waveform } from "./Waveform";
 
-const MAX_REF = 60;
+const MAX_REF = 70;
 
 type Phase = "home" | "arming" | "speaking" | "processing" | "racing" | "done";
 type Status = { mode: "live" | "replay"; banner: "cooling" | "busy" | null };

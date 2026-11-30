@@ -48,7 +48,7 @@ describe("validateAudio", () => {
 describe("reference + moderation", () => {
   it("trims and caps", () => {
     expect(validateReference("  Brijesh   from IIT ")).toEqual({ ok: true, reference: "Brijesh from IIT" });
-    expect(validateReference("x".repeat(61)).ok).toBe(false);
+    expect(validateReference("x".repeat(71)).ok).toBe(false);
     expect(validateReference("   ").ok).toBe(false);
   });
   it("blocks slurs incl. leetspeak, allows normal names", () => {

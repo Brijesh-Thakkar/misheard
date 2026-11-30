@@ -59,7 +59,7 @@ Every lane shows its **Speko benchmark rank** as a badge (for example `#23 speko
 - **Measured cost:** about $0.0012 per run for a 4 s clip (balance change over 2 real runs). The worst case is about $0.0037 per run (6 s clip, the most expensive lanes and auto pick, plus the judge).
 - `MAX_RUNS_PER_DAY=4000` keeps worst-case spend at **$15/day or less**. At 80% of the cap a banner shows; at 100% the app switches to presets only.
 - `LOW_CREDIT_USD=10`: when Speko's `balanceUsd` drops below $10, the app switches to presets only.
-- Per IP: `RUNS_PER_IP_PER_DAY=4` plus a 15 s cooldown. Caps also apply to audio (6 s, 500 KB), phrase length (60 chars), lane count and judge tokens.
+- Per IP: `RUNS_PER_IP_PER_DAY=4` plus a 15 s cooldown. Caps also apply to audio (6 s, 500 KB), phrase length (70 chars), lane count and judge tokens.
 - `DEMO_MODE=replay` is the kill switch.
 - In production the app stays in replay mode until Upstash Redis is configured, because the caps need a shared store.
 - Users never see an error screen. Every failure path lands on the preset runs.

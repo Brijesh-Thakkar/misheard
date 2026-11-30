@@ -39,7 +39,7 @@ export const LIMITS = {
   maxAudioBytes: 500 * 1024,
   maxAudioSeconds: 6.3, // 6 s ring + a little slack for encoder padding
   minAudioSeconds: 0.6,
-  maxReferenceChars: 60,
+  maxReferenceChars: 70,
   maxPinnedLanes: 4,
   laneTimeoutMs: 10_000,
   judgeTimeoutMs: 8_000,
