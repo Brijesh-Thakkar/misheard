@@ -43,7 +43,7 @@ export function HoldButton(props: {
   };
 
   return (
-    <div className="relative grid h-[208px] w-[208px] place-items-center">
+    <div className="relative grid h-[13rem] w-[13rem] place-items-center">
       <svg className="pointer-events-none absolute inset-0 -rotate-90" viewBox="0 0 208 208" aria-hidden>
         <circle cx="104" cy="104" r={R} fill="none" stroke="#26262c" strokeWidth="8" />
         <circle ref={ring} cx="104" cy="104" r={R} fill="none" stroke="#FF3B5C" strokeWidth="8" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
@@ -70,7 +70,7 @@ export function HoldButton(props: {
           if (e.key === " " || e.key === "Enter") stop();
         }}
         onContextMenu={(e) => e.preventDefault()}
-        className={`no-select grid h-[172px] w-[172px] place-items-center rounded-full text-center text-lg font-bold leading-tight tracking-wide transition ${
+        className={`no-select grid h-[10.75rem] w-[10.75rem] place-items-center rounded-full text-center text-lg font-bold leading-tight tracking-wide transition ${
           props.recording ? "scale-95 bg-bad text-white shadow-[0_0_60px_#ff3b5c88]" : "bg-white text-ink hover:scale-[1.02]"
         } disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-white/50`}
       >

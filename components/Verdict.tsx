@@ -51,7 +51,7 @@ export function Verdict({ record, compact = false }: { record: RunRecord; compac
               <span className="mx-2 text-dim">→</span>
               <span className="text-bad">&ldquo;{f.heard}&rdquo;</span>
             </div>
-            {f.source === "raw" && <div className="mt-2 text-[10px] text-dim">picked from raw alignment (judge unavailable)</div>}
+            {f.source === "raw" && <div className="mt-2 text-[0.625rem] text-dim">picked from raw alignment (judge unavailable)</div>}
           </>
         ) : (
           <div className="text-[clamp(1.5rem,6vw,2.5rem)] font-bold">nobody misheard you. respect. 🫡</div>

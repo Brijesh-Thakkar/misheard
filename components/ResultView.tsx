@@ -34,7 +34,7 @@ export function ResultView({ record }: { record: RunRecord }) {
           <Lane key={l.id} lane={l} idx={i} pick={record.spekoPick} best={l.id === record.bestId} worst={l.id === record.worstId} boardLang={boardLang} />
         ))}
       </div>
-      <p className="text-center text-[10px] text-dim">
+      <p className="text-center text-[0.625rem] text-dim">
         same clip sent to every lane. lanes picked from speko&apos;s benchmark board for {record.tag}; the orange lane was routed automatically by speko.
         audio was not stored.
       </p>

@@ -53,7 +53,8 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
     const fit = () => {
       const w = Math.floor(Math.min(window.innerWidth, window.innerHeight * 0.8));
       setFrame({ w, h: Math.floor(w * 1.25) });
-      document.documentElement.style.fontSize = `${Math.round(Math.min(22, Math.max(16, w / 22)))}px`;
+      // Root font ∝ frame width: layout is in rem, so the frame fits identically at any size.
+      document.documentElement.style.fontSize = `${Math.max(16, w / 28).toFixed(2)}px`;
     };
     fit();
     window.addEventListener("resize", fit);
@@ -318,7 +319,7 @@ export function App(props: { initialStatus: Status; inApp: boolean; record: bool
           )}
           {phase === "racing" && <p className="text-center text-xs text-dim">{race.lanes.every((l) => l.status !== "running") ? "judging…" : "racing…"}</p>}
           {board && !props.record && (
-            <p className="text-center text-[10px] text-dim">
+            <p className="text-center text-[0.625rem] text-dim">
               lanes = speko&apos;s benchmark board for {board.tag}
               {board.carriedFrom ? ` (no ${board.tag}-specific data yet, so the ${board.carriedFrom} board)` : ""}, best-ranked routable model per vendor + deepgram nova-3. same clip to every lane.
             </p>

@@ -70,7 +70,7 @@ export default async function Stats({ searchParams }: { searchParams: Promise<Re
           <div key={label} className="rounded-xl border border-line bg-panel p-3">
             <div className="text-xs text-dim">{label}</div>
             <div className="font-mono text-2xl font-bold">{v}</div>
-            <div className="text-[10px] text-dim">{sub}</div>
+            <div className="text-[0.625rem] text-dim">{sub}</div>
           </div>
         ))}
       </section>

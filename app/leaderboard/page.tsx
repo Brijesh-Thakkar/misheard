@@ -17,7 +17,7 @@ function Bar({ label, avg, n, sub }: { label: string; avg: number; n: number; su
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/5">
         <div className="h-full rounded-full" style={{ width: `${avg}%`, background: avg >= 80 ? "#00f5a0" : avg >= 50 ? "#ffe600" : "#ff3b5c" }} />
       </div>
-      <div className="mt-1 text-[10px] text-dim">
+      <div className="mt-1 text-[0.625rem] text-dim">
         {n} run{n === 1 ? "" : "s"}
         {sub ? ` · ${sub}` : ""}
       </div>
@@ -84,7 +84,7 @@ export default async function Leaderboard() {
               <div key={p.accent} className="rounded-xl border border-line bg-panel p-3">
                 <div className="font-semibold">{accentById(p.accent)?.label ?? p.accent}</div>
                 <div className="font-mono text-lg font-bold text-auto">{p.n ? Math.round((100 * p.wins) / p.n) : 0}%</div>
-                <div className="text-[10px] text-dim">of {p.n} run{p.n === 1 ? "" : "s"}</div>
+                <div className="text-[0.625rem] text-dim">of {p.n} run{p.n === 1 ? "" : "s"}</div>
               </div>
             ))}
           </div>

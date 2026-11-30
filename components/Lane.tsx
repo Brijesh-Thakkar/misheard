@@ -72,7 +72,7 @@ export function Lane(props: { lane: LaneView; pick: SpekoPick; best?: boolean; w
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             {isAuto && (
-              <span className="rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-ink" style={{ background: color }}>
+              <span className="rounded px-1.5 py-0.5 text-[0.625rem] font-bold tracking-wider text-ink" style={{ background: color }}>
                 {props.pick ? "SPEKO PICK" : "SPEKO AUTO"}
               </span>
             )}
@@ -80,15 +80,15 @@ export function Lane(props: { lane: LaneView; pick: SpekoPick; best?: boolean; w
               {name}
             </span>
             {props.compact && !isAuto && l.benchRank != null && (
-              <span className="rounded border border-line px-1 font-mono text-[10px] text-dim" title={`Speko benchmark rank on the ${props.boardLang ?? ""} board`}>
+              <span className="rounded border border-line px-1 font-mono text-[0.625rem] text-dim" title={`Speko benchmark rank on the ${props.boardLang ?? ""} board`}>
                 #{l.benchRank} {props.boardLang}
               </span>
             )}
-            {props.compact && pickHere && <span className="text-[10px] text-auto">★ pick</span>}
+            {props.compact && pickHere && <span className="text-[0.625rem] text-auto">★ pick</span>}
             {props.best && <span title="best lane">👑</span>}
             {props.worst && <span title="worst lane">💀</span>}
           </div>
-          <div className={`mt-0.5 flex-wrap gap-1.5 text-[10px] text-dim ${props.compact ? "hidden" : "flex"}`}>
+          <div className={`mt-0.5 flex-wrap gap-1.5 text-[0.625rem] text-dim ${props.compact ? "hidden" : "flex"}`}>
             {!isAuto && l.benchRank != null && (
               <span className="rounded border border-line px-1.5 py-0.5 font-mono" title={`Speko benchmark rank on the ${props.boardLang ?? ""} board (${l.benchAxis}${l.benchMetric != null ? ` ${l.benchMetric}%` : ""})`}>
                 #{l.benchRank} speko {props.boardLang} board
@@ -111,7 +111,7 @@ export function Lane(props: { lane: LaneView; pick: SpekoPick; best?: boolean; w
               <div className={`font-bold leading-none ${props.compact ? "text-xl" : "text-2xl"}`} style={{ color: acc != null && acc >= 80 ? "#00f5a0" : acc != null && acc < 50 ? "#ff3b5c" : "#fff" }}>
                 {acc == null ? "—" : `${shown}%`}
               </div>
-              <div className={`text-[10px] text-dim ${props.compact ? "mt-0.5" : "mt-1"}`}>
+              <div className={`text-[0.625rem] text-dim ${props.compact ? "mt-0.5" : "mt-1"}`}>
                 {l.ms != null ? `${l.ms} ms` : "—"}
                 {l.accuracySource !== "judge" && acc != null ? " · raw" : ""}
               </div>
