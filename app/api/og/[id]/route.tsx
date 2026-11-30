@@ -13,7 +13,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const said = f?.said ?? r?.reference ?? "your name";
   const heard = f?.heard ?? null;
   const tagline = f ? "ai heard" : r ? "every AI heard it right 🫡" : "misheard";
-  const size = Math.max(44, Math.min(96, Math.floor(1500 / Math.max(said.length + (heard?.length ?? 0), 12))));
+  const size = Math.max(44, Math.min(104, Math.floor(2600 / Math.max(said.length + (heard?.length ?? 0), 12))));
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0A0A0B", color: "#fff", padding: 56, fontFamily: "sans-serif" }}>
