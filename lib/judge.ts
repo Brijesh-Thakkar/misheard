@@ -83,16 +83,29 @@ export async function judge(reference: string, lanes: JudgeLaneInput[]): Promise
     `REFERENCE: ${JSON.stringify(reference)}\n` +
     lanes.map((l) => `LANE ${l.id}: ${JSON.stringify(l.transcript)}`).join("\n") +
     `\nGrade every lane id: ${lanes.map((l) => l.id).join(", ")}.`;
-  try {
+  // Up to 2 attempts inside one overall deadline: the Router occasionally answers a fast 503.
+  const deadline = Date.now() + LIMITS.judgeTimeoutMs;
+  const attempt = async () => {
     const { json, route } = await structuredCompletion({
       system: SYSTEM,
       user,
       schemaName: "judge",
       schema: SCHEMA as unknown as Record<string, unknown>,
       maxOutputTokens: LIMITS.judgeMaxTokens,
-      timeoutMs: LIMITS.judgeTimeoutMs,
+      timeoutMs: Math.max(500, deadline - Date.now()),
     });
-    const parsed = Zjudge.parse(json);
+    return { parsed: Zjudge.parse(json), route };
+  };
+  try {
+    let got: Awaited<ReturnType<typeof attempt>>;
+    try {
+      got = await attempt();
+    } catch (first) {
+      if (deadline - Date.now() < 1500) throw first;
+      console.warn("judge attempt 1 failed, retrying:", first instanceof Error ? first.message : first);
+      got = await attempt();
+    }
+    const { parsed, route } = got;
     const raw = rawFallback(reference, lanes);
     const out: JudgedLane[] = lanes.map((l) => {
       const j = parsed.lanes.find((x) => x.lane.trim() === l.id);
@@ -111,6 +124,8 @@ export async function judge(reference: string, lanes: JudgeLaneInput[]): Promise
     }
     return { lanes: out, funniest, judgedBy: route ? `${route.provider}/${route.model}` : null };
   } catch (e) {
-    return rawFallback(reference, lanes, e instanceof Error ? e.message : String(e));
+    const msg = e instanceof Error ? e.message : String(e);
+    console.warn("judge failed, using raw scores:", msg);
+    return rawFallback(reference, lanes, msg);
   }
 }
